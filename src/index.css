@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #601132;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #7D2948;
+  --color-on-primary-container: #FF98B6;
+  --color-secondary: #356851;
+  --color-on-secondary: #FFFFFF;
+  --color-secondary-container: #B8EFD2;
+  --color-on-secondary-container: #3B6E57;
+  --color-tertiary: #003B0B;
+  --color-on-tertiary: #FFFFFF;
+  --color-tertiary-container: #045415;
+  --color-on-tertiary-container: #7EC87A;
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #93000A;
+  --color-background: #FFF8F8;
+  --color-on-background: #22191B;
+  --color-surface: #FFF8F8;
+  --color-surface-dim: #E6D6D9;
+  --color-surface-bright: #FFF8F8;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #FFF0F2;
+  --color-surface-container: #FBEAEC;
+  --color-surface-container-high: #F5E4E7;
+  --color-surface-container-highest: #EFDEE1;
+  --color-on-surface: #22191B;
+  --color-surface-variant: #F6DCE1;
+  --color-on-surface-variant: #544246;
+  --color-outline: #867276;
+  --color-outline-variant: #D9C0C5;
+  --color-inverse-surface: #382E30;
+  --color-inverse-on-surface: #FEEDEF;
+  --color-inverse-primary: #FFB1C6;
+  --color-scrim: #000000;
+
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-headline: "Bricolage Grotesque", sans-serif;
+  --font-title: "Work Sans", sans-serif;
+  --font-body: "Work Sans", sans-serif;
+  --font-label: "Work Sans", sans-serif;
+  --font-mono: "Fira Code", monospace;
+}
+
+/* Festive frame patterns matching North Pole Snap studio */
+.frame-candy-cane {
+  border: 10px solid transparent;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      #7D2948 0px,
+      #7D2948 10px,
+      #FFF8F8 10px,
+      #FFF8F8 20px,
+      #356851 20px,
+      #356851 24px,
+      #FFF8F8 24px,
+      #FFF8F8 34px
+    )
+    12;
+}
+
+.frame-gingerbread {
+  border: 10px dashed #9A5B25;
+  box-shadow: inset 0 0 0 4px #FFF0F2;
+}
+
+.frame-holly-pine {
+  border: 8px solid #356851;
+  box-shadow: inset 0 0 0 3px #B8EFD2;
+}
+
+.frame-snowflake-lace {
+  border: 8px solid #D9C0C5;
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+
+/* Compact frame variants for 3-shot strip thumbnails */
+.strip-frame-candy-cane {
+  border: 6px solid transparent;
+  border-image: repeating-linear-gradient(
+      -45deg,
+      #7D2948 0px,
+      #7D2948 6px,
+      #FFF8F8 6px,
+      #FFF8F8 12px,
+      #356851 12px,
+      #356851 15px,
+      #FFF8F8 15px,
+      #FFF8F8 21px
+    )
+    8;
+}
+
+.strip-frame-gingerbread {
+  border: 6px dashed #9A5B25;
+  box-shadow: inset 0 0 0 2px #FFF0F2;
+}
+
+.strip-frame-holly-pine {
+  border: 5px solid #356851;
+  box-shadow: inset 0 0 0 2px #B8EFD2;
+}
+
+.strip-frame-snowflake-lace {
+  border: 5px solid #D9C0C5;
+  box-shadow: inset 0 0 0 2px #FFFFFF;
+}
+
+/* Snowfall animation */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-14px) translateX(0px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(520px) translateX(20px);
+    opacity: 0;
+  }
+}
+
+.snowflake-dot {
+  animation: snowfall linear infinite;
+}
+
+/* Shutter flash */
+@keyframes cameraFlash {
+  0% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.flash-active {
+  animation: cameraFlash 220ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Countdown pop */
+@keyframes countdownPop {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.countdown-pop {
+  animation: countdownPop 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Sticker drag behavior */
+.sticker-item {
+  touch-action: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake-dot {
+    animation: none;
+    opacity: 0.45;
+    transform: translateY(80px);
+  }
+  .flash-active,
+  .countdown-pop {
+    animation: none;
+  }
+}

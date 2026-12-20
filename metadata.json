@@ -1,0 +1,6 @@
+{
+  "name": "North Pole Snap",
+  "description": "Holiday Photobooth & 3-Shot Print Studio — snap festive photos with live camera or demo poses, drag Christmas stickers, apply frames and color tints, and export print-ready 2x6 photo strips.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
